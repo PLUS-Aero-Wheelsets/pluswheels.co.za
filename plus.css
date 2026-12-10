@@ -573,3 +573,126 @@ footer p {
     .tech-bar { justify-content: center; }
     .hero-text h1 { letter-spacing: 6px; }
 }
+
+/* ============================================================
+   PROOF STRIP + ENGINEERING / PALMARES SECTION (homepage)
+   ============================================================ */
+
+.proof-strip {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 18px;
+    padding: 22px 5%;
+}
+.proof-item { text-align: center; min-width: 140px; }
+.proof-item strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--orange);
+    letter-spacing: 1px;
+}
+.proof-item span {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+.proof { padding: 90px 5%; background: var(--black); }
+.proof-head { margin-bottom: 50px; }
+.proof-head h2 {
+    font-size: 48px;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+}
+.proof-head h2 span { color: var(--orange); }
+.proof-kicker {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+.proof h3 {
+    font-size: 26px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.proof p { color: #ccc; line-height: 1.7; font-size: 15px; }
+
+.proof-feature {
+    background: var(--mid);
+    border-left: 4px solid var(--orange);
+    padding: 40px;
+    margin-bottom: 2px;
+}
+.proof-qo { margin-top: 2px; }
+
+.proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    margin: 2px 0;
+}
+.proof-card { background: var(--dark); padding: 36px; }
+.proof-specs { list-style: none; margin-top: 16px; }
+.proof-specs li {
+    color: #ccc;
+    font-size: 14px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+}
+.proof-specs b { color: var(--orange); }
+
+.proof-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--orange);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.proof-link:hover { color: var(--white); }
+
+.proof-roster { background: var(--mid); padding: 40px; margin-top: 2px; }
+.roster-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 10px;
+}
+.roster-cols h4 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+.roster-cols ul { list-style: none; }
+.roster-cols li {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+.roster-cols b { color: var(--white); }
+
+@media (max-width: 768px) {
+    .proof { padding: 60px 5%; }
+    .proof-head h2 { font-size: 34px; }
+    .proof-feature, .proof-card, .proof-roster { padding: 26px; }
+    .proof-item { min-width: 40%; }
+}

@@ -59,7 +59,8 @@ footer { background: #000; color: #fff; padding: 80px 0; border-top: 4px solid v
 <nav>
   <a href="index.html" class="brand">PLUS AERO</a>
   <div class="menu">
-    <a href="road.html">Road</a>
+    <a href="preorder.html" style="color:#FF6600">Pre-Order</a>
+        <a href="road.html">Road</a>
     <a href="gravel.html">Gravel</a>
     <a href="mtb.html" style="color:var(--plus-orange)">MTB</a>
     <a href="g5silk.html">G5 Silk</a>
@@ -69,21 +70,27 @@ footer { background: #000; color: #fff; padding: 80px 0; border-top: 4px solid v
     <a href="workshop.html">Workshop</a>
     <a href="basement983.html">983</a>
     <a href="support.html">Support</a>
+        <a href="https://www.plusaerowheels.com/en-us/blog">Journal</a>
   </div>
 </nav>
 
 <div class="container">
   <section class="product-hero">
     <div class="product-image">
-      <img id="xslxco-hero-img" src="xsl-xco-card-approved.jpg" alt="XSL XCO black wheelset">
+      <img id="xslxco-hero-img" src="xsl-xco-hero-white.jpg" alt="XSL">
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button onclick="swapHero('xslxco-hero-img','xsl-xco-hero-white.jpg',this)" style="flex:1;padding:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;border:2px solid #FF6600;background:transparent;color:#FF6600;">White</button>
+        <button onclick="swapHero('xslxco-hero-img','xsl-xco-hero-black.jpg',this)" style="flex:1;padding:8px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;border:2px solid #ccc;background:transparent;color:#999;">Black</button>
+      </div>
     </div>
     <div class="product-content">
       <h4>MTB / XCO RACE</h4>
       <h1>XSL XCO</h1>
-      <p class="description">Under 1,250 grams. 28mm internal width. Built for XCO racing &mdash; where every gram on your wheels costs you twice on the climb.</p>
+      <p class="description">~1,200 grams. 28mm internal width. Built for XCO racing &mdash; where every gram on your wheels costs you twice on the climb.</p>
+      <p class="race-proof" style="margin:-20px 0 30px;padding:14px 18px;border-left:4px solid #FF6600;background:#f6f6f6;color:#111;font-size:0.95rem;line-height:1.5;font-weight:600;">Measured 1,200g on a real build &mdash; with budget Alpina Ultralite spokes, not a weight-weenie spec.</p>
       <div class="specs-brief">
         <div class="spec-item"><label>MSRP</label><span>R20,000</span></div>
-        <div class="spec-item"><label>WEIGHT</label><span>&lt;1,250g</span></div>
+        <div class="spec-item"><label>WEIGHT</label><span>~1,200g</span></div>
         <div class="spec-item"><label>INTERNAL WIDTH</label><span>28mm</span></div>
         <div class="spec-item"><label>MATERIAL</label><span>Toray T1100</span></div>
       </div>
@@ -102,7 +109,7 @@ footer { background: #000; color: #fff; padding: 80px 0; border-top: 4px solid v
     <div class="slant-grid">
       <div class="slant-text">
         <h2>RACE WEIGHT. RACE READY.</h2>
-        <p>The XSL XCO is hand-built for cross-country racing. At under 1,250g with a 21mm depth and 28mm internal width, it pairs perfectly with 2.1&ndash;2.4" XCO tyres at race pressure.</p>
+        <p>The XSL XCO is hand-built for cross-country racing. At ~1,200g with a 21mm depth and 28mm internal width, it pairs perfectly with 2.1&ndash;2.4" XCO tyres at race pressure.</p>
       </div>
       <div class="slant-img">
         <img loading="lazy" src="xsl-detail.jpg" alt="XSL XCO Detail" style="width:100%;">
@@ -113,8 +120,8 @@ footer { background: #000; color: #fff; padding: 80px 0; border-top: 4px solid v
 
 <div class="container tech-stories">
   <div class="tech-card">
-    <h3>XS 280 HUB</h3>
-    <p>The XS 280 hub is specified for the XSL XCO build. Confirm axle and freehub configuration when ordering.</p>
+    <h3>PLUS XSL HUB</h3>
+    <p>The standard Plus XSL hub is built light and precise for XCO racing. Upgrade to the GSL241 SL for additional bearing stiffness, or add the 60T ratchet for race-day engagement.</p>
   </div>
   <div class="tech-card">
     <h3>XCO-SPECIFIC GEOMETRY</h3>
@@ -126,19 +133,31 @@ footer { background: #000; color: #fff; padding: 80px 0; border-top: 4px solid v
 <section id="tech" class="data-section container">
   <h2>TECHNICAL DATA</h2>
   <table class="data-table">
-    <tr><td>Hub</td><td>XS 280</td></tr>
-    <tr><td>Spokes</td><td>Sapim CX-Ray</td></tr>
+    <tr><td>Hub</td><td>Plus XSL Standard (GSL241 SL upgrade available +R1,000)</td></tr>
+    <tr><td>Spokes</td><td>Your choice &mdash; Alpina range, Sapim CX-Ray or Pillar Wing. We&rsquo;ll recommend the best spoke for your build.</td></tr>
+    <tr><td>Spoke Options</td><td>Ultralite, Extralite, Pillar Wing, Hyperlite, CX-Ray, CX-Super &mdash; <a href="#spoke-options" style="color:#FF6600">see options</a></td></tr>
     <tr><td>Depth</td><td>21mm</td></tr>
     <tr><td>Internal Width</td><td>28mm</td></tr>
     <tr><td>Outer Width</td><td>34mm</td></tr>
-    <tr><td>Weight</td><td>Under 1,250g</td></tr>
+    <tr><td>Weight</td><td>~1,200g (measured, built with budget Alpina Ultralite spokes)</td></tr>
     <tr><td>Rim Type</td><td>Tubeless Ready</td></tr>
     <tr><td>Carbon</td><td>Toray T1100</td></tr>
     <tr><td>Brake Interface</td><td>Disc Centre-Lock</td></tr>
     <tr><td>Max Rider Weight</td><td>120kg</td></tr>
-    <tr><td>Branding</td><td>Black</td></tr>
+    <tr><td>60T Ratchet Upgrade</td><td>Available &mdash; +R1,000</td></tr>
+    <tr><td>GSL241 SL Hub Upgrade</td><td>+R1,000</td></tr>
+    <tr><td>Branding</td><td>White or Black</td></tr>
     <tr><td>Price</td><td>R20,000</td></tr>
   </table>
+</section>
+
+
+<!-- SPOKE OPTIONS -->
+<section id="spoke-options" style="max-width:1100px;margin:0 auto;padding:60px 5%">
+  <h2 style="font-size:2rem;font-weight:900;text-transform:uppercase;margin-bottom:10px">Spoke Options</h2>
+  <p style="color:#888;margin-bottom:24px">Choose your spokes. The MSRP includes the spoke marked <b style="color:#FF6600">Included</b>. Other spokes are charged or credited per spoke on your build.</p>
+  <table style="width:100%;border-collapse:collapse"><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Alpina Ultralite</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">Budget butted steel spoke</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap">&minus;R59 per spoke</td></tr><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Alpina Extralite</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">Lightweight butted steel spoke</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap">&minus;R40 per spoke</td></tr><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Pillar Wing</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">Bladed aero steel spoke</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap">&minus;R30 per spoke</td></tr><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Alpina Hyperlite</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">Ultralight bladed spoke, for lighter riders. Built with internal nipples</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap">&minus;R30 per spoke</td></tr><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Sapim CX-Ray</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">The benchmark bladed aero spoke</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap"><b style="color:#FF6600">Included</b></td></tr><tr><td style="padding:14px 10px 14px 0;border-bottom:1px solid #ddd;font-weight:700">Sapim CX-Super</td><td style="padding:14px 10px;border-bottom:1px solid #ddd;color:#888;font-size:13px">Sapim's lightest, strongest bladed spoke. On order only</td><td style="padding:14px 0;border-bottom:1px solid #ddd;text-align:right;white-space:nowrap">+R220 per spoke<br><span style="font-size:12px;color:#888">On order</span></td></tr></table>
+  <p style="margin-top:24px"><a href="https://wa.me/27838821308?text=Hi%2C%20I%27d%20like%20to%20choose%20spokes%20for%20my%20wheelset" style="color:#FF6600;font-weight:700">Choose your spokes via WhatsApp &rarr;</a></p>
 </section>
 
 <footer>

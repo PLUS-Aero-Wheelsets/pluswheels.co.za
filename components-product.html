@@ -49,7 +49,8 @@ footer p{font-size:11px;color:var(--text-dim);letter-spacing:1px}
 <header>
 <a href="index.html" class="logo">PLUS<span>AERO</span></a>
 <nav>
-<a href="road.html">Road</a>
+<a href="preorder.html" style="color:#FF6600">Pre-Order</a>
+        <a href="road.html">Road</a>
 <a href="gravel.html">Gravel</a>
 <a href="mtb.html">MTB</a>
 <a href="g5silk.html">G5 Silk</a>
@@ -57,13 +58,15 @@ footer p{font-size:11px;color:var(--text-dim);letter-spacing:1px}
 <a href="components.html">Components</a>
 <a href="workshop.html">Workshop</a>
 <a href="support.html">Support</a>
+        <a href="https://www.plusaerowheels.com/en-us/blog">Journal</a>
 </nav>
 <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
 </header>
 
 <div class="mobile-nav" id="mNav">
 <div class="close-btn" onclick="toggleMenu()">x</div>
-<a href="road.html" onclick="toggleMenu()">Road</a>
+<a href="preorder.html" onclick="toggleMenu()" style="color:#FF6600">Pre-Order</a>
+        <a href="road.html" onclick="toggleMenu()">Road</a>
 <a href="gravel.html" onclick="toggleMenu()">Gravel</a>
 <a href="mtb.html" onclick="toggleMenu()">MTB</a>
 <a href="g5silk.html" onclick="toggleMenu()">G5 Silk</a>
@@ -71,6 +74,7 @@ footer p{font-size:11px;color:var(--text-dim);letter-spacing:1px}
 <a href="components.html" onclick="toggleMenu()">Components</a>
 <a href="workshop.html" onclick="toggleMenu()">Workshop</a>
 <a href="support.html" onclick="toggleMenu()">Support</a>
+        <a href="https://www.plusaerowheels.com/en-us/blog" onclick="toggleMenu()">Journal</a>
 </div>
 
 <div class="detail-wrap">
@@ -109,9 +113,9 @@ function toggleMenu(){document.getElementById('mNav').classList.toggle('active')
 var PRODUCTS = {
  "hub-rs240":{name:"RS240 Hub",cat:"Hub - Road / Gravel",price:"Enquire for pricing",type:"Straight pull ratchet hub",img:"hub-rs240.jpg"},
  "hub-cs180":{name:"CS180SL Hub",cat:"Hub - Road / Gravel",price:"Enquire for pricing",type:"60T ratchet hub",img:"hub-cs180sl.jpg"},
- "hub-gsl230":{name:"GSL 230 Hub",cat:"Hub - Gravel",price:"Enquire for pricing",type:"Straight-pull hub with 60T conical ratchet",img:"hub-gsl241.jpg"},
- "hub-xc280":{name:"XC 280 Hub",cat:"Hub - Boost MTB",price:"Enquire for pricing",type:"28-hole Boost MTB hub",img:"hub-mt032.jpg"},
- "hub-rs180":{name:"RS180 Hub",cat:"Hub - Road / Gravel",price:"Enquire for pricing",type:"Straight pull hub",img:"hub-rs180.jpg"},
+ "hub-gsl241":{name:"GSL241 Hub",cat:"Hub - Gravel",price:"Enquire for pricing",type:"Straight pull ratchet hub",img:"hub-gsl241.jpg"},
+ "hub-mt032":{name:"MT032 Hub",cat:"Hub - Road / Gravel / MTB",price:"Enquire for pricing",type:"J-bend ratchet hub",img:"hub-mt032.jpg"},
+ "hub-rs180":{name:"RS180SL Hub",cat:"Hub - Road / Gravel",price:"Enquire for pricing",type:"Straight pull hub",img:"hub-rs180.jpg"},
  "alpina-carbolite":{name:"Alpina Carbo Lite",cat:"Spoke - Carbon composite",price:"Enquire for pricing",type:"Carbon composite spoke",img:"alpina-carbolite.jpg"},
  "alpina-hyperlite":{name:"Alpina Hyper Lite",cat:"Spoke - Lightweight steel aero",price:"Enquire for pricing",type:"Lightweight steel aero spoke",img:"alpina-hyperlite.jpg"},
  "alpina-extralite":{name:"Alpina Extra Lite",cat:"Spoke - Ultralight steel",price:"Enquire for pricing",type:"Ultralight steel spoke",img:"alpina-extralite.jpg"}
