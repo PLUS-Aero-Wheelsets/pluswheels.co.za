@@ -177,7 +177,7 @@
   }
 
   /* ---- 7. Product schema on static product detail pages ---- */
-  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','esl','vsl-50'];
+  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','vsl-50'];
   if (productSlugs.indexOf(slug) > -1) {
     var pName = text('h1') || text('.detail-info h1') || slug.toUpperCase();
     var pPrice = priceFromText(text('.base-price') || text('.detail-price') || text('.specs-brief') || '');
