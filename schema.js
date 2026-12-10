@@ -23,8 +23,10 @@
     return el ? el.textContent.trim() : '';
   }
   function priceFromText(str) {
-    var m = str.match(/R[\s]*([\d,]+)/);
-    return m ? m[1].replace(/,/g,'') : '';
+    // Use the last price in the text so a struck-out "was" price is skipped.
+    var all = str.match(/R[\s]*[\d,]+/g);
+    if (!all) return '';
+    return all[all.length - 1].replace(/[^\d]/g, '');
   }
 
   /* ---- 1. Organization + LocalBusiness (all pages) ---- */
