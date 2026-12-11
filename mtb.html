@@ -54,6 +54,7 @@ body { background-color: #ffffff; color: #111111; font-family: Barlow, 'Helvetic
 .btn-order:hover { background: var(--white); color: var(--black); }
 @media (max-width: 768px) {
   .page-hero { height: 50vh; }
+  .page-hero[style*="height:auto"] { height: auto; padding: 28px 16px 24px !important; }
   .product-grid { grid-template-columns: 1fr; }
   .tech-bar { justify-content: center; }
   .hero-text h1 { letter-spacing: 6px; }
@@ -102,7 +103,8 @@ body { background-color: #ffffff; color: #111111; font-family: Barlow, 'Helvetic
 <a href="support.html" onclick="toggleMenu()">Support</a>
 <a href="blog/" onclick="toggleMenu()">Blog</a>
 </div>
-<section class="page-hero" style="background-image: url('mtb-hero.jpg');">
+<img alt="PLUS XSL XCO carbon cross-country wheelset on a forest trail" src="mtb-hero.jpg" style="display:block;width:100%;height:auto;margin-top:70px;"/>
+<section class="page-hero" style="height:auto;margin-top:0;padding:44px 5% 36px;">
 <div class="hero-text">
 <h1>MTB Series</h1>
 <p>Carbon XCO Performance  •  Hand Built in Johannesburg</p>
