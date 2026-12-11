@@ -148,5 +148,38 @@
       <g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Parts &gt; Bicycle Drivetrain Parts &gt; Bicycle Cranks</g:google_product_category>
       <g:product_type>QO Cranksets</g:product_type>
     </item>
+    <item>
+      <g:id>qo-race-crankset</g:id>
+      <g:title>QO RACE Aero Carbon Road Crankset (complete)</g:title>
+      <g:description>Complete QO RACE Aero carbon road crankset with 29mm DUB spindle, closed 110x4 spider and chainrings. Black or white, from Plus Aero in South Africa.</g:description>
+      <g:link>https://pluswheels.co.za/qo-race-crankset.html</g:link>
+      <g:image_link>https://pluswheels.co.za/qo-race-black-hero.jpg</g:image_link>
+      <g:availability>in_stock</g:availability><g:price>12600.00 ZAR</g:price><g:condition>new</g:condition>
+      <g:brand>QO</g:brand><g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Parts &gt; Bicycle Drivetrain Parts &gt; Bicycle Cranks</g:google_product_category>
+      <g:product_type>QO Cranksets</g:product_type>
+    </item>
+    <item>
+      <g:id>qo-grava-crankset</g:id>
+      <g:title>QO GRAVA Carbon Gravel Crankset (complete)</g:title>
+      <g:description>Complete QO GRAVA 1x carbon gravel crankset with 29mm DUB spindle and direct-mount chainring, from Plus Aero in South Africa.</g:description>
+      <g:link>https://pluswheels.co.za/qo-grava-crankset.html</g:link>
+      <g:image_link>https://pluswheels.co.za/qo-grava-lifestyle.jpg</g:image_link>
+      <g:availability>in_stock</g:availability><g:price>11400.00 ZAR</g:price><g:condition>new</g:condition>
+      <g:brand>QO</g:brand><g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Parts &gt; Bicycle Drivetrain Parts &gt; Bicycle Cranks</g:google_product_category>
+      <g:product_type>QO Cranksets</g:product_type>
+    </item>
+    <item>
+      <g:id>qo-rocks-crankset</g:id>
+      <g:title>QO ROCKS Carbon MTB Crankset (complete)</g:title>
+      <g:description>Complete QO ROCKS 1x carbon MTB crankset with 29mm DUB spindle and direct-mount chainring, Boost chainline, from Plus Aero in South Africa.</g:description>
+      <g:link>https://pluswheels.co.za/qo-rocks-crankset.html</g:link>
+      <g:image_link>https://pluswheels.co.za/qo-rocks-lifestyle.webp</g:image_link>
+      <g:availability>in_stock</g:availability><g:price>10300.00 ZAR</g:price><g:condition>new</g:condition>
+      <g:brand>QO</g:brand><g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Parts &gt; Bicycle Drivetrain Parts &gt; Bicycle Cranks</g:google_product_category>
+      <g:product_type>QO Cranksets</g:product_type>
+    </item>
   </channel>
 </rss>
