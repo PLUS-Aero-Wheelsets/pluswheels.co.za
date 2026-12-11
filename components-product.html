@@ -117,6 +117,7 @@ document.getElementById('p-cat').textContent = p.cat;
 document.getElementById('p-type').textContent = p.type;
 document.getElementById('p-price').innerHTML = p.price + '<span>incl. VAT where applicable</span>';
 document.getElementById('p-img').style.backgroundImage = "url('" + p.img + "')";
+if (p.img.indexOf('hub-') === 0) { var hi = document.getElementById('p-img').style; hi.backgroundSize = 'contain'; hi.backgroundRepeat = 'no-repeat'; hi.backgroundColor = '#fff'; }
 document.getElementById('p-wa').href = 'https://wa.me/27838821308?text=' + encodeURIComponent("Hi, I'm interested in the " + p.name);
 document.title = p.name + ' | Components | Plus Aero';
 </script>
