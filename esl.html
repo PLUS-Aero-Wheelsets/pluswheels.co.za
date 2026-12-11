@@ -71,7 +71,7 @@
 <link href="https://pluswheels.co.za/esl.html" rel="canonical"/>
 <meta content="ESL MTB Wheelset | Plus Aero Wheelsets" property="og:title"/>
 <meta content="ESL carbon MTB wheelset with a tubeless-ready rim and centre-lock disc interface. Hand-built by Plus Aero in Johannesburg." property="og:description"/>
-<meta content="https://pluswheels.co.za/esl-white.jpg" property="og:image"/>
+<meta content="https://pluswheels.co.za/esl-white.jpg?v=2" property="og:image"/>
 <meta content="https://pluswheels.co.za/esl.html" property="og:url"/>
 <meta content="product" property="og:type"/>
 <meta content="Plus Aero Wheelsets" property="og:site_name"/>
@@ -124,9 +124,9 @@
 <div class="detail-wrap">
 <div class="detail-grid">
 <div class="gallery">
-<div class="main-image"><img alt="ESL" id="mainImg" src="esl-white.jpg"/></div>
+<div class="main-image"><img alt="ESL" id="mainImg" src="esl-white.jpg?v=2"/></div>
 <div class="thumb-strip">
-<div class="thumb active" onclick="setImage('esl-white.jpg',this)"><img alt="Pair shot" loading="lazy" src="esl-white.jpg"/></div>
+<div class="thumb active" onclick="setImage('esl-white.jpg?v=2',this)"><img alt="Pair shot" loading="lazy" src="esl-white.jpg?v=2"/></div>
 </div>
 </div>
 <div class="product-info">
@@ -208,7 +208,7 @@
 <script>
 function toggleMenu(){document.getElementById('mNav').classList.toggle('active')}
 function setImage(src,el){var img=document.getElementById('mainImg');img.classList.add('fade');setTimeout(function(){img.src=src;img.classList.remove('fade');},200);document.querySelectorAll('.thumb').forEach(function(t){t.classList.remove('active')});el.classList.add('active')}
-var variants={white:['esl-white.jpg', 'esl-detail.jpg', 'esl-spoke.jpg', 'esl-lifestyle.jpg'],black:['esl-black.jpg', 'esl-black-detail.jpg', 'esl-black-spoke.jpg', 'esl-black-lifestyle.jpg']};
+var variants={white:['esl-white.jpg?v=2', 'esl-detail.jpg', 'esl-spoke.jpg', 'esl-lifestyle.jpg'],black:['esl-black.jpg', 'esl-black-detail.jpg', 'esl-black-spoke.jpg', 'esl-black-lifestyle.jpg']};
 function switchVariant(c,btn){var imgs=variants[c];var thumbs=document.querySelectorAll('.thumb');thumbs.forEach(function(t,i){t.querySelector('img').src=imgs[i]||imgs[0];t.onclick=(function(idx){return function(){setImage(imgs[idx]||imgs[0],t)}})(i)});setImage(imgs[0],thumbs[0]);document.querySelectorAll('.colour-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active')}
 function calcTotal(){var b=16500;document.querySelectorAll('[id^="upg-"]').forEach(function(c){if(c.checked)b+=1000});document.getElementById('detailTotal').textContent='R'+b.toLocaleString()}
 function switchTab(id,btn){document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active')}
