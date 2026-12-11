@@ -196,7 +196,7 @@
   /* ---- 7. Product schema on static product detail pages ---- */
   // One Product per page: if the page already carries a Product JSON-LD block,
   // add the offer to it instead of injecting a second, conflicting Product.
-  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','vsl-50','esl','qo-race-road','qo-grava-cranks','qo-rocks-cranks'];
+  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','esl','qo-race-road','qo-grava-cranks','qo-rocks-cranks'];
   var preorderSlugs = ['gsl-r'];
   if (productSlugs.indexOf(slug) > -1) {
     var pName = text('h1') || text('.detail-info h1') || slug.toUpperCase();
