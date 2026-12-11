@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Page not found | Plus Aero Wheelsets</title>
-<meta name="robots" content="noindex, follow">
+<meta content="noindex, follow" name="robots"/>
 <script>
 // Old addresses from earlier versions of the site go to their current pages.
 (function () {
@@ -24,31 +25,73 @@
   if (dest) window.location.replace(dest);
 })();
 </script>
-<link rel="stylesheet" href="/plus.css">
+<link href="/plus-light.css" rel="stylesheet"/>
 <style>
 .nf { max-width: 720px; margin: 0 auto; padding: 140px 24px 80px; text-align: center; }
 .nf h1 { font-size: 2.2rem; margin-bottom: 16px; }
-.nf p { color: #aaa; margin-bottom: 28px; }
+.nf p { color: #606060; margin-bottom: 28px; }
 .nf .links a { display: inline-block; margin: 6px 10px; color: #FF6600; font-weight: 700; text-decoration: none; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header>
-    <a href="/" class="logo">PLUS<span>AERO</span></a>
+<a class="logo" href="index.html">PLUS<span>AERO</span></a>
+<nav>
+<a href="preorder.html" style="color:#FF6600">Pre-Order</a>
+<a href="road.html">Road</a>
+<a href="gravel.html">Gravel</a>
+<a href="mtb.html">MTB</a>
+<a href="g5silk.html">G5 Silk</a>
+<a href="qocranks.html">QO</a>
+<a href="components.html">Components</a>
+<a href="workshop.html">Workshop</a>
+<a href="basement983.html">983</a>
+<a href="support.html">Support</a>
+<a href="blog/">Blog</a>
+</nav>
+<div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
 </header>
+<div class="mobile-nav" id="mNav">
+<div class="close-btn" onclick="toggleMenu()">×</div>
+<a href="preorder.html" onclick="toggleMenu()" style="color: #FF6600">Pre-Order</a>
+<a href="road.html" onclick="toggleMenu()">Road</a>
+<a href="gravel.html" onclick="toggleMenu()">Gravel</a>
+<a href="mtb.html" onclick="toggleMenu()">MTB</a>
+<a href="g5silk.html" onclick="toggleMenu()">G5 Silk</a>
+<a href="qocranks.html" onclick="toggleMenu()">QO Cranks</a>
+<a href="components.html" onclick="toggleMenu()">Components</a>
+<a href="workshop.html" onclick="toggleMenu()">Workshop</a>
+<a href="basement983.html" onclick="toggleMenu()">983</a>
+<a href="support.html" onclick="toggleMenu()">Support</a>
+<a href="blog/" onclick="toggleMenu()">Blog</a>
+</div>
 <main class="nf">
-    <h1>Page not found</h1>
-    <p>This page has moved or no longer exists. Try one of these:</p>
-    <div class="links">
-        <a href="/road.html">Road</a>
-        <a href="/gravel.html">Gravel</a>
-        <a href="/mtb.html">MTB</a>
-        <a href="/qocranks.html">QO</a>
-        <a href="/components.html">Components</a>
-        <a href="/workshop.html">Workshop</a>
-        <a href="/support.html">Support</a>
-        <a href="https://wa.me/27838821308">WhatsApp us</a>
-    </div>
+<h1>Page not found</h1>
+<p>This page has moved or no longer exists. Try one of these:</p>
+<div class="links">
+<a href="/road.html">Road</a>
+<a href="/gravel.html">Gravel</a>
+<a href="/mtb.html">MTB</a>
+<a href="/qocranks.html">QO</a>
+<a href="/components.html">Components</a>
+<a href="/workshop.html">Workshop</a>
+<a href="/support.html">Support</a>
+<a href="https://wa.me/27838821308">WhatsApp us</a>
+</div>
 </main>
+<footer class="site-foot">
+<div class="wrap ft">
+<div><a class="logo" href="index.html">PLUS<span>AERO</span></a><p>983 Meadowbrook Business Estate, Olivedale, Johannesburg</p></div>
+<div><h4>Shop</h4><a href="road.html">Road</a><a href="gravel.html">Gravel</a><a href="mtb.html">MTB</a><a href="preorder.html">Pre-orders</a></div>
+<div><h4>Brands</h4><a href="qocranks.html">QO cranks</a><a href="g5silk.html">G5 Silk</a><a href="components.html">Components</a><a href="workshop.html">Workshop</a></div>
+<div><h4>Contact</h4><a class="o" href="https://wa.me/27838821308">WhatsApp 083 882 1308</a><a href="tel:+27101403877">Office 010 140 3877</a><a href="mailto:info@pluswheels.co.za">info@pluswheels.co.za</a><a href="support.html">Support</a></div>
+</div>
+<div class="legal">© 2026 Plus Aero Wheelsets</div>
+</footer>
+<script>function toggleMenu(){document.getElementById("mNav").classList.toggle("active");}</script>
 </body>
 </html>
