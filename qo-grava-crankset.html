@@ -22,8 +22,20 @@ body { font-family: Barlow, 'Helvetica Neue', Arial, sans-serif; background: #ff
 a { text-decoration: none; color: inherit; }
 img { display: block; max-width: 100%; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
-.product-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; padding: 80px 0; align-items: center; }
-.product-image img { width: 100%; height: auto; object-fit: contain; max-height: 420px; padding: 40px; background: #f9f9f9; }
+.container.wide { max-width: 1400px; }
+.product-hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; padding: 50px 0 70px; align-items: start; }
+.gallery-main { background: #f2f2f2; aspect-ratio: 1 / 1; max-height: 720px; width: 100%; overflow: hidden; }
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+.gallery-main img.studio { object-fit: contain; }
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+.thumbs button { border: 2px solid transparent; padding: 0; background: #f2f2f2; cursor: pointer; aspect-ratio: 1 / 1; overflow: hidden; }
+.thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button.on { border-color: var(--plus-orange); }
+.colour-pick { display: flex; gap: 10px; margin: 0 0 30px; }
+.colour-pick button { border: 1px solid #ccc; background: #fff; padding: 10px 22px; border-radius: 6px; font: inherit; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; cursor: pointer; }
+.colour-pick button.on { border-color: var(--plus-orange); color: var(--plus-orange); }
+.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 80px; }
+.photo-strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .product-content h4 { color: #888; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 400; font-size: 0.8rem; }
 .product-content h1 { font-size: 3rem; font-weight: 900; text-transform: uppercase; margin: 0 0 30px; letter-spacing: -2px; line-height: 0.9; }
 .product-content .description { font-size: 1.3rem; color: #333; margin-bottom: 40px; line-height: 1.3; font-weight: 300; }
@@ -68,7 +80,10 @@ img { display: block; max-width: 100%; }
 @media (max-width: 768px) {
   .container { padding: 0 20px; }
   .product-hero, .slant-grid, .tech-stories, .colour-grid { grid-template-columns: 1fr; gap: 30px; }
-  .product-hero { padding: 40px 0; }
+  .product-hero { padding: 20px 0 40px; }
+  .thumbs { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .photo-strip { grid-template-columns: 1fr; }
+  .photo-strip img { aspect-ratio: 4 / 3; }
   .product-content h1 { font-size: 2.2rem; }
   .slant-text h2 { font-size: 1.9rem; }
   .tab { padding: 14px 18px; }
@@ -112,15 +127,17 @@ img { display: block; max-width: 100%; }
 <a href="support.html" onclick="toggleMenu()">Support</a>
 <a href="blog/" onclick="toggleMenu()">Blog</a>
 </div>
-<div class="container">
+<div class="container wide">
 <section class="product-hero">
 <div class="product-image">
-<img alt="QO GRAVA Carbon Gravel Crankset" src="https://qobike.com/cdn/shop/files/QO-GRAVA-gravel-complete-crankset.jpg?v=1751186133&amp;width=1000"/>
+<div class="gallery-main"><img id="gMain" class="studio" alt="QO GRAVA Carbon Gravel Crankset" src="https://qobike.com/cdn/shop/files/QO-GRAVA-gravel-complete-crankset_aca7cb36-44cd-4025-bcd8-d58803d6d6b6.jpg?v=1789041986&amp;width=1600"/></div>
+<div class="thumbs" id="gThumbs"></div>
 </div>
 <div class="product-content">
 <h4>QO BIKE COMPONENTS / GRAVEL / FULL CRANKSET</h4>
 <h1>QO GRAVA Carbon Gravel Crankset</h1>
 <p class="description">The full QO GRAVA 1x gravel crankset, ready to fit: carbon arms, DUB spindle and one direct-mount chainring in the size you pick.</p>
+
 <div class="specs-brief">
 <div class="spec-item"><label>MSRP</label><span>R11,400</span></div>
 <div class="spec-item"><label>TYPE</label><span>Complete 1x gravel crankset</span></div>
@@ -175,6 +192,11 @@ img { display: block; max-width: 100%; }
 <p>Pedal power meters such as Favero Assioma, Garmin or Wahoo work with the GRAVA.</p>
 </div>
 </div>
+<div class="container"><h2 class="strip-h" style="font-size:2rem;font-weight:900;text-transform:uppercase;margin-bottom:24px;">On the bike</h2><div class="photo-strip">
+<img loading="lazy" alt="QO GRAVA Carbon Gravel Crankset on the bike" src="https://qobike.com/cdn/shop/files/GRAVA4.webp?v=1749539694&width=900"/>
+<img loading="lazy" alt="QO GRAVA Carbon Gravel Crankset on the bike" src="https://qobike.com/cdn/shop/files/GRAVA5.webp?v=1749539694&width=900"/>
+<img loading="lazy" alt="QO GRAVA Carbon Gravel Crankset on the bike" src="https://qobike.com/cdn/shop/files/GRAVA6.webp?v=1749539694&width=900"/>
+</div></div>
 <section class="fit container">
 <h2>Will it fit?</h2>
 <ul>
@@ -220,5 +242,35 @@ img { display: block; max-width: 100%; }
 </footer>
 <script src="schema.js"></script>
 <script>function toggleMenu(){document.getElementById("mNav").classList.toggle("active");}</script>
+<script>
+(function(){
+  var SETS = {"black": ["https://qobike.com/cdn/shop/files/QO-GRAVA-gravel-complete-crankset_aca7cb36-44cd-4025-bcd8-d58803d6d6b6.jpg?v=1789041986", "https://qobike.com/cdn/shop/files/GRAVA0.webp?v=1749539694", "https://qobike.com/cdn/shop/files/GRAVA1.webp?v=1749539693", "https://qobike.com/cdn/shop/files/GRAVA2.webp?v=1749539694", "https://qobike.com/cdn/shop/files/GRAVA3.webp?v=1749539694"]};
+  var NAME = "QO GRAVA Carbon Gravel Crankset";
+  var main = document.getElementById('gMain'), box = document.getElementById('gThumbs');
+  function show(url, i){
+    main.src = url + '&width=1600';
+    main.className = i === 0 ? 'studio' : '';
+    [].forEach.call(box.children, function(b, k){ b.className = k === i ? 'on' : ''; });
+  }
+  function load(colour){
+    var list = SETS[colour] || SETS[Object.keys(SETS)[0]];
+    box.innerHTML = '';
+    list.forEach(function(u, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', NAME + ' photo ' + (i + 1));
+      b.innerHTML = '<img loading="lazy" alt="" src="' + u + '&width=300">';
+      b.onclick = function(){ show(u, i); };
+      box.appendChild(b);
+    });
+    main.alt = NAME + (colour === 'white' ? ', white' : '');
+    show(list[0], 0);
+    document.querySelectorAll('.colour-pick button').forEach(function(b){ b.className = b.getAttribute('data-c') === colour ? 'on' : ''; });
+  }
+  window.qoColour = load;
+  var m = location.search.match(/colour=(\w+)/);
+  load(m && SETS[m[1]] ? m[1] : Object.keys(SETS)[0]);
+})();
+</script>
 </body>
 </html>
