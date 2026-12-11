@@ -23,7 +23,6 @@ RewriteRule ^basement-983/?$ /basement983.html [R=301,L]
 
 RewriteRule ^shop(?:/.*)?$ / [R=301,L]
 RewriteRule ^category(?:/.*)?$ / [R=301,L]
-RewriteRule ^blog(?:/.*)?$ / [R=301,L]
 
 RewriteRule ^vsl-40/?$ /road.html [R=301,L]
 RewriteRule ^vsl40/?$ /road.html [R=301,L]
