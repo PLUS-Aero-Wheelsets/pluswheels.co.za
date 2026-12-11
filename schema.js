@@ -23,10 +23,17 @@
     return el ? el.textContent.trim() : '';
   }
   function priceFromText(str) {
-    // Use the last price in the text so a struck-out "was" price is skipped.
-    var all = str.match(/R[\s]*[\d,]+/g);
+    // First price in the text. Callers strip struck-out "was" prices first,
+    // so later "from January" prices are not picked up.
+    var all = (str || '').match(/R[\s]*[\d,]+/g);
     if (!all) return '';
-    return all[all.length - 1].replace(/[^\d]/g, '');
+    return all[0].replace(/[^\d]/g, '');
+  }
+  function currentPriceText(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    c.querySelectorAll('s,del,strike').forEach(function(n){ n.parentNode.removeChild(n); });
+    return c.textContent;
   }
 
   /* ---- 1. Organization + LocalBusiness (all pages) ---- */
@@ -107,22 +114,30 @@
       var h3 = card.querySelector('h3');
       var name = h3 ? h3.textContent.trim() : ('Product '+(i+1));
       var priceEl = card.querySelector('.base-price');
-      var price = priceEl ? priceEl.textContent.trim() : '';
+      var price = currentPriceText(priceEl);
       var img = card.querySelector('.card-img');
       var imgStyle = img ? img.getAttribute('style') || '' : '';
       var imgMatch = imgStyle.match(/url\(['"]?([^'"\)]+)['"]?\)/);
       var imgUrl = imgMatch ? (imgMatch[1].indexOf('http')===0 ? imgMatch[1] : BASE+'/'+imgMatch[1]) : BASE+'/logo-plus.png';
-      items.push({
-        '@type':'ListItem',
-        position:i+1,
-        item:{
+      var cardPrice = priceFromText(price);
+      var link = card.querySelector('a.btn-specs, a[href$=".html"]');
+      var href = link ? link.getAttribute('href') : '';
+      var cardUrl = href ? (href.indexOf('http')===0 ? href : BASE+'/'+href.replace(/^\//,'')) : '';
+      // Only list a Product with an offer when the card shows a real price;
+      // "Enquire" or "Pre-order" cards are listed by name and link only.
+      if (cardPrice) {
+        var prod = {
           '@type':'Product',
           name:name,
           brand:{'@type':'Brand',name:'PLUS Aero'},
           image:imgUrl,
-          offers:{'@type':'Offer',priceCurrency:'ZAR',price:priceFromText(price)||'0',availability:'https://schema.org/InStock',seller:{'@id':BASE+'/#organization'}}
-        }
-      });
+          offers:{'@type':'Offer',priceCurrency:'ZAR',price:cardPrice,availability: /pre-?order/i.test(card.textContent) ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',seller:{'@id':BASE+'/#organization'}}
+        };
+        if (cardUrl) prod.url = cardUrl;
+        items.push({'@type':'ListItem',position:items.length+1,item:prod});
+      } else if (cardUrl) {
+        items.push({'@type':'ListItem',position:items.length+1,name:name,url:cardUrl});
+      }
     });
     if (items.length) {
       inject({'@context':'https://schema.org','@type':'ItemList',name:label+' - PLUS Aero',itemListElement:items});
@@ -179,10 +194,15 @@
   }
 
   /* ---- 7. Product schema on static product detail pages ---- */
-  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','vsl-50'];
+  // One Product per page: if the page already carries a Product JSON-LD block,
+  // add the offer to it instead of injecting a second, conflicting Product.
+  var productSlugs = ['axl-20','axl-24','csl','rsl-50','rsl-40','gsl','gsl-54','gsl-r','xsl-xco','vsl-50','esl','qo-race-road','qo-grava-cranks','qo-rocks-cranks'];
+  var preorderSlugs = ['gsl-r'];
   if (productSlugs.indexOf(slug) > -1) {
     var pName = text('h1') || text('.detail-info h1') || slug.toUpperCase();
-    var pPrice = priceFromText(text('.base-price') || text('.detail-price') || text('.specs-brief') || '');
+    var pPrice = '';
+    var priceEls = document.querySelectorAll('.specs-brief .spec-item span, .base-price, .detail-price, .price-main');
+    for (var pi = 0; pi < priceEls.length && !pPrice; pi++) { pPrice = priceFromText(currentPriceText(priceEls[pi])); }
     var pImg = (function(){
       var img = document.querySelector('.product-image img');
       if (img) { var s = img.getAttribute('src')||''; if (s) return s.indexOf('http')===0 ? s : BASE+'/'+s; }
@@ -190,22 +210,36 @@
       if (card) { var s2 = card.getAttribute('style')||''; var m2 = s2.match(/url\(['"]?([^'"\)]+)['"]?\)/); if (m2) return m2[1].indexOf('http')===0 ? m2[1] : BASE+'/'+m2[1]; }
       return BASE+'/logo-plus.png';
     })();
-    inject({
-      '@context':'https://schema.org',
-      '@type':'Product',
-      name:pName,
-      brand:{'@type':'Brand',name:'PLUS Aero'},
-      image:pImg,
-      category:'Bicycle Wheels',
-      offers:{
-        '@type':'Offer',
-        priceCurrency:'ZAR',
-        price:pPrice||'0',
-        availability:'https://schema.org/InStock',
-        seller:{'@id':BASE+'/#organization'},
-        url:BASE+'/'+slug+'.html'
-      }
+    var offer = {
+      '@type':'Offer',
+      priceCurrency:'ZAR',
+      price:pPrice,
+      availability: preorderSlugs.indexOf(slug) > -1 ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+      itemCondition:'https://schema.org/NewCondition',
+      seller:{'@id':BASE+'/#organization'},
+      url:BASE+'/'+slug+'.html'
+    };
+    var staticBlock = null, staticData = null;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      if (staticBlock) return;
+      try { var d = JSON.parse(sc.textContent); if (d && d['@type'] === 'Product') { staticBlock = sc; staticData = d; } } catch (e) {}
     });
+    if (staticBlock) {
+      if (!staticData.offers && pPrice) {
+        staticData.offers = offer;
+        staticBlock.textContent = JSON.stringify(staticData);
+      }
+    } else if (pPrice) {
+      inject({
+        '@context':'https://schema.org',
+        '@type':'Product',
+        name:pName,
+        brand:{'@type':'Brand',name: slug.indexOf('qo-')===0 ? 'QO' : 'PLUS Aero'},
+        image:pImg,
+        category: slug.indexOf('qo-')===0 ? 'Bicycle Cranksets' : 'Bicycle Wheels',
+        offers:offer
+      });
+    }
   }
 
 })();

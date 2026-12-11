@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | Plus Aero Wheelsets</title>
+<meta name="robots" content="noindex, follow">
+<script>
+// Old addresses from earlier versions of the site go to their current pages.
+(function () {
+  var map = {
+    'road-1':'/road.html', 'gravel-1':'/gravel.html', 'mtb-1':'/mtb.html', 'goblin-1':'/goblin.html',
+    'components-1':'/components.html', 'workshop-1':'/workshop.html',
+    'contact':'/support.html', 'contact-us':'/support.html', 'about':'/', 'about-us':'/',
+    'qo':'/qocranks.html', 'qo-cranks':'/qocranks.html', 'basement-983':'/basement983.html',
+    'vsl-40':'/road.html', 'vsl40':'/road.html',
+    'road':'/road.html', 'gravel':'/gravel.html', 'mtb':'/mtb.html', 'goblin':'/goblin.html',
+    'components':'/components.html', 'workshop':'/workshop.html', 'support':'/support.html',
+    'basement983':'/basement983.html', 'qocranks':'/qocranks.html', 'preorder':'/preorder.html'
+  };
+  var p = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  var first = p.split('/')[0];
+  var dest = map[p] || ((first === 'shop' || first === 'category' || first === 'product-page') ? '/' : null);
+  if (dest) window.location.replace(dest);
+})();
+</script>
+<link rel="stylesheet" href="/plus.css">
+<style>
+.nf { max-width: 720px; margin: 0 auto; padding: 140px 24px 80px; text-align: center; }
+.nf h1 { font-size: 2.2rem; margin-bottom: 16px; }
+.nf p { color: #aaa; margin-bottom: 28px; }
+.nf .links a { display: inline-block; margin: 6px 10px; color: #FF6600; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+    <a href="/" class="logo">PLUS<span>AERO</span></a>
+</header>
+<main class="nf">
+    <h1>Page not found</h1>
+    <p>This page has moved or no longer exists. Try one of these:</p>
+    <div class="links">
+        <a href="/road.html">Road</a>
+        <a href="/gravel.html">Gravel</a>
+        <a href="/mtb.html">MTB</a>
+        <a href="/qocranks.html">QO</a>
+        <a href="/components.html">Components</a>
+        <a href="/workshop.html">Workshop</a>
+        <a href="/support.html">Support</a>
+        <a href="https://wa.me/27838821308">WhatsApp us</a>
+    </div>
+</main>
+</body>
+</html>
