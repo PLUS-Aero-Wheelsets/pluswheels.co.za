@@ -29,6 +29,15 @@
 .gob-specs li { color: #414141; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #dfdfdf; }
 .gob-specs b { color: #FF6600; }
 .gob-badge { display: inline-block; background: var(--orange); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 2px; padding: 6px 12px; text-transform: uppercase; margin-bottom: 14px; }
+.gob-groups { margin: 60px 0 2px; }
+.gob-groups h2 { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+.gob-groups > p { color: #414141; line-height: 1.7; margin-bottom: 24px; }
+.gob-gs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px; }
+.gob-gs article { background: #efefef; }
+.gob-gs img { width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #fff; display: block; }
+.gob-gs .gob-body h3 { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; }
+.gob-gs .price { color: #FF6600; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+@media (max-width: 768px) { .gob-gs { grid-template-columns: 1fr; } }
 @media (max-width: 768px) {
   .gob h1 { font-size: 38px; }
   .gob-body { padding: 24px; }
@@ -128,6 +137,22 @@
 <li><b>Hubs:</b> PLUS XC280 — Boost 110 × 15mm front, Boost 148 rear, 28-spoke</li>
 </ul>
 <a class="btn-orange" href="https://wa.me/27838821308?text=Hi%2C%20I%27d%20like%20to%20pre-order%2032-inch%20PLUS%20gravel%20wheels">Pre-order via WhatsApp</a>
+</div>
+</section>
+<section class="gob-groups" id="groupsets">
+<h2>Groupsets</h2>
+<p>Choose the groupset for your Goblin build. We set it up and tune it in Johannesburg.</p>
+<div class="gob-gs">
+<article>
+<img alt="SRAM Force AXS gravel groupset" loading="lazy" src="sram-force-card.jpg"/>
+<div class="gob-body"><h3>SRAM Force AXS</h3><p class="price">Price on request</p>
+<a class="btn-orange" href="https://wa.me/27838821308?text=Hi%20Paul%2C%20I%27d%20like%20a%20Goblin%20build%20with%20SRAM%20Force%20AXS" style="display:inline-block;margin-top:14px">Ask about Force AXS</a></div>
+</article>
+<article>
+<img alt="SRAM Rival AXS gravel groupset" loading="lazy" src="sram-rival-axs.jpg"/>
+<div class="gob-body"><h3>SRAM Rival AXS</h3><p class="price">Price on request</p>
+<a class="btn-orange" href="https://wa.me/27838821308?text=Hi%20Paul%2C%20I%27d%20like%20a%20Goblin%20build%20with%20SRAM%20Rival%20AXS" style="display:inline-block;margin-top:14px">Ask about Rival AXS</a></div>
+</article>
 </div>
 </section>
 </main>
