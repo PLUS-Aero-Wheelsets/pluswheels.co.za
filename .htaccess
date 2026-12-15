@@ -26,3 +26,4 @@ RewriteRule ^category(?:/.*)?$ / [R=301,L]
 
 RewriteRule ^vsl-40/?$ /road.html [R=301,L]
 RewriteRule ^vsl40/?$ /road.html [R=301,L]
+RewriteRule ^vsl-?50(\.html)?/?$ /road.html [R=301,L]
