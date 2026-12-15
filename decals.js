@@ -13,12 +13,13 @@
     var b=a.dataset.baseHref;
     a.href=b.replace(/([?&]text=)([^&]*)/,function(_,p,t){return p+t+encodeURIComponent(' Decals: '+colour+'.');});
   }
+  function syncPhoto(c){var b=Array.prototype.filter.call(document.querySelectorAll('.product-image button'),function(x){return x.textContent.trim().toLowerCase()===c.toLowerCase();})[0];if(b)b.click();}
   function picker(links){
     var d=document.createElement('div');d.className='decal-pick';
     d.innerHTML='<span class="dl">Decals</span><button type="button" class="b" aria-pressed="true">Black</button><button type="button" class="w" aria-pressed="false">White</button>';
     var bs=d.querySelectorAll('button');
-    function choose(i){bs.forEach(function(x,j){x.setAttribute('aria-pressed',i===j?'true':'false');});links.forEach(function(a){setLink(a,i?'White':'Black');});}
-    bs[0].onclick=function(){choose(0)};bs[1].onclick=function(){choose(1)};
+    function choose(i,fromClick){bs.forEach(function(x,j){x.setAttribute('aria-pressed',i===j?'true':'false');});links.forEach(function(a){setLink(a,i?'White':'Black');});if(fromClick)syncPhoto(i?'White':'Black');}
+    bs[0].onclick=function(){choose(0,1)};bs[1].onclick=function(){choose(1,1)};
     choose(0);return d;
   }
   var all=Array.prototype.filter.call(document.querySelectorAll('a[href*="wa.me/"]'),isOrder);
