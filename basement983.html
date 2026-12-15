@@ -21,8 +21,10 @@
 <title>The Unstoppables | Basement 983 | Plus Aero</title>
 <link href="plus-light.css" rel="stylesheet"/>
 <style>
-.b983-hero { height: 100vh; width: 100%; background: #ffffff; background-image: url('basement983-hero.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; margin-top: 70px; position: relative; text-align: center; }
-.b983-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.7)); }
+.b983-banner { margin-top: 70px; background: #1a1c17; line-height: 0; }
+.b983-banner a { display: block; max-width: 1600px; margin: 0 auto; }
+.b983-banner img { width: 100%; height: auto; max-height: calc(100vh - 70px); object-fit: cover; object-position: left center; display: block; }
+.b983-hero { width: 100%; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 90px 0; position: relative; text-align: center; border-bottom: 1px solid #e0e0e0; }
 .b983-hero-content { position: relative; z-index: 2; padding: 0 5%; }
 .b983-eyebrow { font-size: 11px; letter-spacing: 6px; text-transform: uppercase; color: #FF6600; font-weight: 700; margin-bottom: 20px; }
 .b983-hero-content h1 { font-size: clamp(48px, 10vw, 110px); font-weight: 900; text-transform: uppercase; letter-spacing: 8px; color: #111; line-height: 1; margin-bottom: 20px; }
@@ -37,7 +39,7 @@
 .b983-principle-inner p { font-size: 16px; line-height: 2; color: #222; margin-bottom: 20px; }
 .b983-principle-inner .tagline { font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; color: #FF6600; margin-top: 40px; }
 .b983-base { display: grid; grid-template-columns: 1fr 1fr; min-height: 500px; }
-.b983-base-img { background: #efefef; background-image: url('basement983-plus-kit.jpg?v=2'); background-size: cover; background-repeat: no-repeat; background-position: center; min-height: 400px; }
+.b983-base-img { background: #efefef; background-image: url('basement983-hero.jpg'); background-size: cover; background-repeat: no-repeat; background-position: center; min-height: 400px; }
 .b983-base-text { background: #ffffff; padding: 80px 5%; display: flex; flex-direction: column; justify-content: center; }
 .b983-base-text h2 { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #FF6600; font-weight: 900; margin-bottom: 24px; line-height: 1.8; }
 .b983-base-text p { font-size: 14px; color: #555; line-height: 2; margin-bottom: 16px; }
@@ -134,6 +136,7 @@
 <a href="/blog/">Blog</a>
 </div>
 <!-- 1. HERO -->
+<div class="b983-banner"><a href="preorder.html" aria-label="PLUS cycling kit: engineered for speed. Shop the collection"><img src="basement983-speed-hero.jpg" width="1466" height="934" alt="Rider in PLUS kit at speed: Engineered for speed, high-performance gear for every ride" fetchpriority="high"></a></div>
 <section class="b983-hero">
 <div class="b983-hero-content">
 <div class="b983-eyebrow">Olivedale  •  Johannesburg</div>
@@ -157,7 +160,7 @@
 </section>
 <!-- 3. THE BASE -->
 <div class="b983-base">
-<a aria-label="PLUS cycling kit: engineered for speed. Shop the collection" class="b983-base-img" href="preorder.html" role="img"></a>
+<div aria-label="The Unstoppables riders at Basement 983" class="b983-base-img" role="img"></div>
 <div class="b983-base-text">
 <h2>A Meeting Point.<br/>A Workshop.<br/>A Community.</h2>
 <p>Basement 983 is the home of Plus Aero Wheelsets and The Unstoppables. It's the address where riders meet before a ride, where wheels get built and serviced, where kit gets fitted, and where the conversations happen that make you better.</p>

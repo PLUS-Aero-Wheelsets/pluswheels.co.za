@@ -7,6 +7,7 @@
 *.psd
 *.ai
 *.mp4
+!cworks-50.mp4
 *.zip
 *.txt
 !.gitignore
