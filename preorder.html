@@ -196,8 +196,8 @@
 <article class="po-card">
 <div aria-label="PLUS 32-inch gravel wheels on a Goblin Forge 32" class="img" role="img" style="background-image:url('goblin-forge-32.jpg')"></div>
 <div class="body">
-<span class="po-badge">New • 32-Inch</span>
-<h3>32-Inch Gravel Wheels</h3>
+<span class="po-badge">New • 32-Inch • Pre-order only</span>
+<h3>GSL 32 Gravel Wheels</h3>
 <p>Bigger rollover, more momentum on rough gravel. Almost nobody in South Africa is riding 32-inch yet.</p>
 <ul class="po-specs">
 <li><b>60mm</b> deep × <b>44mm</b> wide</li>
@@ -206,9 +206,9 @@
 <li>Boost 110 × 15mm front, Boost 148 rear, 28-spoke</li>
 </ul>
 <div class="po-price">
-<span class="now">On request</span>
-<span class="note">15% off on pre-order • 50% deposit</span>
-<a class="btn-orange" href="https://wa.me/27838821308?text=Hi%20Paul%2C%20I%27d%20like%20to%20pre-order%2032-inch%20PLUS%20gravel%20wheels">Pre-order 32-Inch</a>
+<span class="now">R28,000</span>
+<span class="note">Retail price • pre-order only • 50% deposit</span>
+<a class="btn-orange" href="https://wa.me/27838821308?text=Hi%20Paul%2C%20I%27d%20like%20to%20pre-order%20the%20GSL%2032%20(32-inch)%20gravel%20wheelset">Pre-order GSL 32</a>
 </div>
 </div>
 </article>
@@ -285,12 +285,19 @@
 <select id="poProduct" required="">
 <option value="GSL-R 59 wheelset">GSL-R 59 gravel wheelset</option>
 <option value="RS50-SL wheelset">RS50-SL superlight road wheelset</option>
-<option value="32-inch gravel wheels, 60 x 44mm">32-inch wheels, 60 × 44mm</option>
-<option value="32-inch gravel wheels, 52 x 44mm">32-inch wheels, 52 × 44mm</option>
+<option value="GSL 32 (32-inch) wheelset, 60 x 44mm">GSL 32 (32-inch) wheels, 60 × 44mm</option>
+<option value="GSL 32 (32-inch) wheelset, 52 x 44mm">GSL 32 (32-inch) wheels, 52 × 44mm</option>
 <option value="Goblin Forge complete bike">Goblin Forge, complete bike</option>
 <option value="Goblin Alpha complete bike">Goblin Alpha, complete bike</option>
 <option value="Goblin frame only">Goblin frame only</option>
 <option value="Unstoppable kit">Unstoppable kit</option>
+</select>
+</div>
+<div>
+<label for="poDecals">Decals (wheels)</label>
+<select id="poDecals">
+<option value="Black">Black</option>
+<option value="White">White</option>
 </select>
 </div>
 <div>
@@ -350,6 +357,7 @@ function sendPreorder(e) {
     e.preventDefault();
     var v = function (id) { return document.getElementById(id).value.trim(); };
     var lines = ['Hi Paul, I\'d like to pre-order (15% off, 50% deposit):', 'Product: ' + v('poProduct')];
+    if (/wheel/i.test(v('poProduct'))) lines.push('Decals: ' + v('poDecals'));
     if (v('poSize')) lines.push('Wheel size: ' + v('poSize'));
     if (v('poGroup')) lines.push('Groupset: ' + v('poGroup'));
     lines.push('Name: ' + v('poName'));
@@ -359,5 +367,6 @@ function sendPreorder(e) {
 }
 </script>
 <script src="schema.js"></script>
+<script src="decals.js"></script>
 </body>
 </html>

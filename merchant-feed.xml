@@ -105,6 +105,17 @@
       <g:product_type>Gravel Wheelsets</g:product_type>
     </item>
     <item>
+      <g:id>pa-gsl32</g:id>
+      <g:title>PLUS AERO GSL 32 Carbon 32-Inch Gravel Wheelset</g:title>
+      <g:description>32-inch carbon gravel wheelset, Toray T1100 rims 60mm or 52mm deep and 44mm wide, 28 spokes, Boost 110 front and Boost 148 rear, hand-laced in Johannesburg. Pre-order only.</g:description>
+      <g:link>https://pluswheels.co.za/preorder.html</g:link>
+      <g:image_link>https://pluswheels.co.za/goblin-forge-32.jpg</g:image_link>
+      <g:availability>preorder</g:availability><g:availability_date>2027-01-15T00:00+02:00</g:availability_date><g:price>28000.00 ZAR</g:price><g:condition>new</g:condition>
+      <g:brand>Plus Aero</g:brand><g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Cycling &gt; Bicycle Parts &gt; Bicycle Wheels</g:google_product_category>
+      <g:product_type>Gravel Wheelsets</g:product_type>
+    </item>
+    <item>
       <g:id>pa-xslxco</g:id>
       <g:title>PLUS AERO XSL XCO Carbon MTB Wheelset</g:title>
       <g:description>Lightweight carbon cross-country mountain-bike wheelset with 28mm internal width and tubeless-ready rims. Hand-built in Johannesburg.</g:description>
