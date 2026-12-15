@@ -43,6 +43,14 @@
  .cw-ask li b{color:var(--ink)}
  .cw-ask p{color:var(--ink2);margin:12px 0 22px}
  .note{font-size:13px;color:var(--ink2);margin-top:12px}
+ .cw-open{display:inline-block;background:var(--orange,#FF6600);color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 10px;margin-bottom:12px}
+ .cw-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;background:#f2f1ee;border-left:4px solid #FF6600;padding:28px}
+ .cw-form label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#55585e;font-weight:700;margin-bottom:6px}
+ .cw-form input,.cw-form select,.cw-form textarea{width:100%;background:#fff;color:#111;border:1px solid #cfcfcf;padding:12px 13px;font-size:15px;font-family:inherit}
+ .cw-form input:focus,.cw-form select:focus,.cw-form textarea:focus{outline:none;border-color:#FF6600}
+ .cw-form .full{grid-column:1/-1}
+ .cw-form button{border:0;cursor:pointer;font-family:inherit}
+ @media(max-width:760px){.cw-form{grid-template-columns:minmax(0,1fr);padding:20px}}
  @media(max-width:760px){.cw-grid,.cw-ask{grid-template-columns:minmax(0,1fr)}.cw-hero .ph{order:-1}}
  </style>
 </head>
@@ -92,9 +100,9 @@
    <h1 class="cw-name">C-WORKS<span class="cw-by">by PLUS Aero Wheelsets</span></h1>
    <div class="cw-sub">Affordable carbon road wheels</div>
    <p class="lead">C-WORKS is our affordable wheel range. The first wheelset is the C-WORKS 50: 50mm carbon road wheels with Toray T700/T800 rims, Alpina Ultralite Aero spokes and PLUS OEM 4-pawl hubs.</p>
-   <div class="cw-price"><b>R9,999</b><span>C-WORKS 50 wheelset. Launching 21 January 2027.</span></div>
+   <div class="cw-price"><b>R9,999</b><span>C-WORKS 50 wheelset. Launching 21 January 2027, pre-orders open now.</span></div>
    <div class="row">
-    <a class="btn" href="https://wa.me/27838821308?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20the%20C-WORKS%2050%20road%20wheelset">Enquire on WhatsApp</a>
+    <a class="btn" href="#preorder">Pre-order now</a>
     <a class="btn ghost" href="#video">Watch the video</a>
    </div>
   </div>
@@ -160,22 +168,22 @@
  </div>
 </section>
 
-<section class="wrap" id="enquire">
+<section class="wrap" id="preorder">
  <div class="cw-ask">
   <div>
-   <h2>Get C-WORKS on your bike</h2>
-   <p>Send us your bike details and we will confirm the right hub setup before you order.</p>
-   <a class="btn" href="https://wa.me/27838821308?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20the%20C-WORKS%2050%20road%20wheelset">Enquire on WhatsApp</a>
-   <p class="note">WhatsApp 083 882 1308 or info@pluswheels.co.za</p>
+   <span class="cw-open">Pre-orders open</span>
+   <h2>Pre-order your C-WORKS 50</h2>
+   <p>R9,999 for the wheelset, launching 21 January 2027. Fill in your details and your pre-order goes straight to Paul on WhatsApp. We confirm the right hub setup for your bike before anything is paid.</p>
+   <p class="note">Or WhatsApp 083 882 1308, or email <a href="mailto:info@pluswheels.co.za?subject=C-WORKS%2050%20pre-order">info@pluswheels.co.za</a></p>
   </div>
-  <div>
-   <ul>
-    <li><b>Bike:</b> brand, model and year</li>
-    <li><b>Brakes:</b> disc or rim</li>
-    <li><b>Drivetrain:</b> Shimano, SRAM or Campagnolo, and speeds</li>
-    <li><b>Tyres:</b> the size you plan to run</li>
-   </ul>
-  </div>
+  <form class="cw-form" id="cwForm" onsubmit="return sendCworks(event)">
+   <div><label for="cwName">Your name</label><input id="cwName" type="text" autocomplete="name" required></div>
+   <div><label for="cwBrakes">Brakes</label><select id="cwBrakes"><option value="">Not sure</option><option>Disc</option><option>Rim</option></select></div>
+   <div><label for="cwFreehub">Drivetrain</label><select id="cwFreehub"><option value="">Not sure</option><option>Shimano</option><option>SRAM</option><option>Campagnolo</option></select></div>
+   <div><label for="cwBike">Bike (brand, model, year)</label><input id="cwBike" type="text"></div>
+   <div class="full"><label for="cwNote">Anything else (rider weight, tyres, delivery)</label><textarea id="cwNote" rows="3"></textarea></div>
+   <div class="full"><button class="btn" type="submit">Send pre-order on WhatsApp</button></div>
+  </form>
  </div>
 </section>
 </main>
@@ -194,6 +202,19 @@
     function toggleMenu() {
         document.getElementById('mNav').classList.toggle('active');
     }
+</script>
+<script>
+function sendCworks(e){
+ e.preventDefault();
+ var v=function(id){return document.getElementById(id).value.trim();};
+ var l=["Hi Paul, I'd like to pre-order the C-WORKS 50 wheelset (R9,999, launching 21 January 2027).","Name: "+v('cwName')];
+ if(v('cwBrakes'))l.push('Brakes: '+v('cwBrakes'));
+ if(v('cwFreehub'))l.push('Drivetrain: '+v('cwFreehub'));
+ if(v('cwBike'))l.push('Bike: '+v('cwBike'));
+ if(v('cwNote'))l.push('Notes: '+v('cwNote'));
+ window.open('https://wa.me/27838821308?text='+encodeURIComponent(l.join('\n')),'_blank');
+ return false;
+}
 </script>
 <script src="schema.js"></script>
 </body>
