@@ -8,6 +8,9 @@
 *.ai
 *.mp4
 !cworks-50.mp4
+!index-hero.mp4
+!index-hero-m.mp4
+!road-hero.mp4
 *.zip
 *.txt
 !.gitignore

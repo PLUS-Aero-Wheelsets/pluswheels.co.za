@@ -36,8 +36,10 @@ nav a:hover{color:var(--o)}
 .close-btn{color:var(--ink);padding:4px 10px}
 
 /* hero */
-.hero{position:relative;height:min(82vh,760px);min-height:520px;background:url(gravel-hero.jpg) center 60%/cover;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%)}
+.hero{position:relative;height:min(82vh,760px);min-height:520px;background:#1b1c1e url(index-hero-poster.jpg) center/cover;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+@media(prefers-reduced-motion:reduce){.hero-vid{display:none}}
+.hero::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%)}
 .hcard{position:absolute;z-index:2;left:max(4vw,16px);bottom:18%;max-width:520px;background:rgba(255,255,255,.92);padding:clamp(24px,3vw,40px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
 .hcard h1{font-size:clamp(46px,6.4vw,84px)}
 .hcard p{color:var(--ink2);margin:14px 0 22px;font-size:17px}
