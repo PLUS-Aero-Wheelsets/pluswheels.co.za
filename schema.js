@@ -13,6 +13,18 @@
 
   /* ---- helpers ---- */
   function inject(obj) {
+    // Skip a block the page already carries in its HTML (static JSON-LD),
+    // so search engines and AI crawlers never see two of the same type.
+    var have = false;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+      if (have) return;
+      try {
+        var d = JSON.parse(sc.textContent);
+        var t = [].concat(d['@type']||[]).join(',');
+        if (t && t === [].concat(obj['@type']||[]).join(',')) have = true;
+      } catch (e) {}
+    });
+    if (have) return;
     var s = document.createElement('script');
     s.type = 'application/ld+json';
     s.text = JSON.stringify(obj);
