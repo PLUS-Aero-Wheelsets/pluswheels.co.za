@@ -8,10 +8,22 @@
     var t;try{t=decodeURIComponent(m[1]);}catch(e){return false;}
     return /wheel/i.test(t);
   }
+  function extras(a){
+    var box=a.parentNode,i=0;
+    while(box&&box!==document.body&&!box.querySelector('.total-price')&&i<5){box=box.parentNode;i++;}
+    if(!box||box===document.body||!box.querySelector('.total-price'))return '';
+    var ups=[];
+    Array.prototype.forEach.call(box.querySelectorAll('input[type=checkbox]:checked'),function(c){
+      var l=c.id&&box.querySelector('label[for="'+c.id+'"]');if(l)ups.push(l.textContent.trim());
+    });
+    if(!ups.length)return '';
+    return ' Upgrades: '+ups.join(', ')+'. Total: '+box.querySelector('.total-price').textContent.trim()+'.';
+  }
   function setLink(a,colour){
     if(!a.dataset.baseHref)a.dataset.baseHref=a.href;
+    a.dataset.decal=colour;
     var b=a.dataset.baseHref;
-    a.href=b.replace(/([?&]text=)([^&]*)/,function(_,p,t){var d;try{d=decodeURIComponent(t);}catch(e){d='';}return p+t+encodeURIComponent((/[.!?]\s*$/.test(d)?' ':'. ')+'Decals: '+colour+'.');});
+    a.href=b.replace(/([?&]text=)([^&]*)/,function(_,p,t){var d;try{d=decodeURIComponent(t);}catch(e){d='';}return p+t+encodeURIComponent((/[.!?]\s*$/.test(d)?' ':'. ')+'Decals: '+colour+'.'+extras(a));});
   }
   function syncPhoto(c){var b=Array.prototype.filter.call(document.querySelectorAll('.product-image button'),function(x){return x.textContent.trim().toLowerCase()===c.toLowerCase();})[0];if(b)b.click();}
   function picker(links){
@@ -24,6 +36,7 @@
   }
   var all=Array.prototype.filter.call(document.querySelectorAll('a[href*="wa.me/"]'),isOrder);
   if(!all.length)return;
+  document.addEventListener('change',function(e){if(e.target&&e.target.type==='checkbox')all.forEach(function(a){setLink(a,a.dataset.decal||'Black');});});
   var brief=document.querySelector('.product-content .specs-brief');
   if(brief){
     var item=document.createElement('div');item.className='spec-item';
