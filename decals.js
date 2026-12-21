@@ -11,7 +11,7 @@
   function setLink(a,colour){
     if(!a.dataset.baseHref)a.dataset.baseHref=a.href;
     var b=a.dataset.baseHref;
-    a.href=b.replace(/([?&]text=)([^&]*)/,function(_,p,t){return p+t+encodeURIComponent(' Decals: '+colour+'.');});
+    a.href=b.replace(/([?&]text=)([^&]*)/,function(_,p,t){var d;try{d=decodeURIComponent(t);}catch(e){d='';}return p+t+encodeURIComponent((/[.!?]\s*$/.test(d)?' ':'. ')+'Decals: '+colour+'.');});
   }
   function syncPhoto(c){var b=Array.prototype.filter.call(document.querySelectorAll('.product-image button'),function(x){return x.textContent.trim().toLowerCase()===c.toLowerCase();})[0];if(b)b.click();}
   function picker(links){
