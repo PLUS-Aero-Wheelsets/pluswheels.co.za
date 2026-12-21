@@ -9,8 +9,8 @@
     return /wheel/i.test(t);
   }
   function extras(a){
-    var box=a.parentNode,i=0;
-    while(box&&box!==document.body&&!box.querySelector('.total-price')&&i<5){box=box.parentNode;i++;}
+    var box=a.closest('.product-card'),i=0;
+    if(!box){box=a.parentNode;while(box&&box!==document.body&&!box.querySelector('.total-price')&&i<3){box=box.parentNode;i++;}}
     if(!box||box===document.body||!box.querySelector('.total-price'))return '';
     var ups=[];
     Array.prototype.forEach.call(box.querySelectorAll('input[type=checkbox]:checked'),function(c){
