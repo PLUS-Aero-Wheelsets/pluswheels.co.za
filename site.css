@@ -42,3 +42,4 @@ img{max-width:100%}
 @media(max-width:760px){footer.site-foot .ft{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:760px){body .product-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start}body .product-tabs::-webkit-scrollbar{display:none}body .product-tabs .tab{flex:1 0 auto;padding:16px 14px;text-align:center;white-space:nowrap;font-size:.7rem}body .product-tabs .tab:last-child{border-right:0}}
+#discover,#tech{scroll-margin-top:140px}
