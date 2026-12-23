@@ -1,0 +1,82 @@
+/* ============================================================
+   PLUS AERO - COLOUR PASS for the home page (loaded after home.css)
+   Brand orange #FF5510, brand grey #574F4D, near-black #121212.
+   Light ground stays for the shop tiles; colour comes from full-width bands.
+   ============================================================ */
+:root{--o:#FF5510;--od:#e04608;--g:#574F4D;--gd:#3f3937;--k:#121212}
+body{background:#f3f1ed}
+
+/* header: thin orange rule */
+header{border-bottom:3px solid var(--o)}
+nav a[href="preorder.html"]{color:var(--o)!important;font-weight:600}
+
+/* hero: dark wash from the left, card in black glass */
+.hero{background:var(--k)}
+.hero::after{background:linear-gradient(90deg,rgba(18,18,18,.78) 0%,rgba(18,18,18,.35) 42%,rgba(18,18,18,0) 70%)}
+.hcard{background:rgba(18,18,18,.86);color:#fff;border-bottom:4px solid var(--o);box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.hcard h1{color:#fff}
+.hcard p{color:#d9d5d0}
+.hcard .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.hcard .btn.ghost:hover{background:#fff;color:var(--k)}
+
+/* proof strip in brand orange */
+.pstrip{background:var(--o);color:#fff;border-top:0;box-shadow:0 18px 40px rgba(255,85,16,.28)}
+.pstrip div{border-right-color:rgba(255,255,255,.28)}
+.pstrip span:last-child{color:#fff;opacity:.9}
+
+/* shop by ride on brand grey */
+#shop{background:linear-gradient(180deg,var(--g),var(--gd));color:#fff;margin-top:-40px;padding-top:clamp(96px,9vw,140px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+#shop .sh p{color:#ddd6d2}
+#shop .tile{box-shadow:0 14px 34px rgba(0,0,0,.25)}
+#shop .tile:hover{box-shadow:0 22px 48px rgba(0,0,0,.4)}
+
+/* pre-orders: light, orange tags */
+#pre-orders{padding-top:clamp(48px,6vw,96px)!important}
+.tag,.ph .tag-new{background:var(--o)}
+.more{border-bottom-color:var(--o)}
+
+/* engineering: deep band with a slanted top */
+#engineering{background:linear-gradient(160deg,#1b1b1c,#0d0d0e);color:#f3f3f3;clip-path:polygon(0 5%,100% 0,100% 100%,0 100%);padding:clamp(100px,10vw,150px) 0 clamp(64px,7vw,110px)!important}
+#engineering .lead{color:#bdb8b3}
+#engineering .more{color:#fff}
+#engineering .chips span{background:#1f1f21;border-color:#34343a;color:#d5d2ce}
+#engineering .chips b{color:var(--o)}
+#engineering .spec{background:#1c1c1e;border-top-color:var(--o)}
+#engineering .spec h3{color:#fff}
+#engineering .spec small,#engineering .spec p{color:#a9a5a1}
+#engineering .spec li{color:#bdb8b3;border-bottom-color:#2e2e32}
+#engineering .spec li b{color:#fff}
+#engineering .price b{color:var(--o)}
+#engineering .ph{box-shadow:0 20px 50px rgba(0,0,0,.45)}
+
+/* roster on brand grey with orange headings */
+.dark{background:linear-gradient(160deg,var(--g),#2f2a28)}
+.dark .sh p{color:#d6cfcb}
+.roster li{border-bottom-color:rgba(255,255,255,.14);color:#d6cfcb}
+
+/* three pillars: orange numerals rule */
+.three > div{border-top:4px solid var(--o);padding-top:18px}
+
+/* Basement 983 block in black */
+.b983{background:var(--k);color:#fff}
+.b983 p{color:#c9c4bf}
+
+/* footer in near-black */
+footer{background:var(--k)}
+footer p,.ft a{color:#bdb8b3}
+.ft h4{color:#fff}
+.ft a.logo{color:#fff}
+.ft a:hover{color:var(--o)}
+.legal{border-top-color:#2a2a2c;color:#8f8a86}
+
+.btn{background:var(--o)}
+.btn:hover{background:var(--od)}
+
+@media(max-width:1060px){.pstrip div:nth-child(n+4){border-top-color:rgba(255,255,255,.28)}}
+@media(max-width:760px){
+ .hero{background:var(--k)}
+ .hero-img,.hero-vid{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ .pstrip div{border-top-color:rgba(255,255,255,.28)}
+ #shop{margin-top:0;padding-top:clamp(48px,10vw,80px)}
+ #engineering{clip-path:polygon(0 2%,100% 0,100% 100%,0 100%)}
+}
