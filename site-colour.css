@@ -1,0 +1,62 @@
+/* ============================================================
+   PLUS AERO - COLOUR PASS for every page except the home page
+   Loaded after site.css. Matches home-colour.css:
+   brand orange #FF5510, brand grey #574F4D, near-black #121212.
+   Product photos and white tiles stay light.
+   ============================================================ */
+:root{--o:#FF5510;--od:#e04608;--orange:#FF5510;--plus-orange:#FF5510;--g:#574F4D;--gd:#3f3937;--k:#121212}
+body{background:#f3f1ed}
+
+/* header and footer, same as the home page */
+header{border-bottom:3px solid var(--o)!important}
+header nav a[href="preorder.html"]{color:var(--o)!important;font-weight:600}
+footer.site-foot{background:var(--k)}
+footer.site-foot p,footer.site-foot a{color:#bdb8b3}
+footer.site-foot h4,footer.site-foot a.logo{color:#fff}
+footer.site-foot a:hover{color:var(--o)}
+footer.site-foot .o{color:var(--o)}
+footer.site-foot .legal{border-top-color:#2a2a2c;color:#8f8a86}
+
+/* one gradient for every photo or video hero: charcoal from the left, a warm orange glow at the foot */
+.page-hero::after,.ws-hero::after,.support-hero::after{background:linear-gradient(90deg,rgba(18,18,18,.78) 0%,rgba(18,18,18,.5) 50%,rgba(18,18,18,.35) 100%),linear-gradient(0deg,rgba(255,85,16,.28) 0%,rgba(255,85,16,0) 55%)!important}
+.page-hero .hero-text h1,.support-hero-content h1{color:#fff!important;text-shadow:0 6px 30px rgba(0,0,0,.45)!important}
+.page-hero .hero-text p{color:#ece7e2!important}
+.ws-hero-content h1{color:#fff!important}
+.ws-hero-content p,.support-hero-content p{color:var(--o)!important}
+
+/* QO cranks hero */
+.hero{background-image:linear-gradient(90deg,rgba(18,18,18,.8),rgba(18,18,18,.45)),linear-gradient(0deg,rgba(255,85,16,.25),rgba(255,85,16,0) 55%),url('bianchi-qo.jpg')}
+.hero h1{color:#fff}
+.hero p{color:#e4dfda}
+
+/* pre-order hero */
+.po-hero{background-color:var(--k)}
+.po-hero::before{background:linear-gradient(180deg,rgba(18,18,18,.55) 0%,rgba(18,18,18,.78) 60%,#121212 100%),linear-gradient(0deg,rgba(255,85,16,.22),rgba(255,85,16,0) 50%)!important}
+.po-hero h1{color:#fff}
+.po-hero .lead{color:#ddd7d2}
+.po-hero .btn-ghost{color:#fff;border-color:#fff}
+.po-hero .btn-ghost:hover{background:#fff;color:var(--k)}
+.po-offer{background:var(--o);border-top:0;gap:0}
+.po-offer div{background:var(--o);border-right:1px solid rgba(255,255,255,.28)}
+.po-offer div:last-child{border-right:0}
+.po-offer strong,.po-offer span{color:#fff}
+
+/* Basement 983 hero */
+.b983-hero{background:linear-gradient(160deg,#1b1b1c,#0d0d0e);border-bottom:4px solid var(--o)}
+.b983-hero-content h1{color:#fff}
+.b983-subhead{color:#e4dfda}
+.b983-strapline{color:#a9a5a1}
+.b983-hero .btn-outline{color:#fff;border-color:#fff}
+
+/* category pages: spec strip in brand orange */
+.tech-bar{background:var(--o)}
+
+/* product pages: charcoal tab bar, brand grey story band */
+.product-tabs{background:var(--k)!important;border-color:var(--k)!important}
+.product-tabs .tab{color:#fff!important;border-right-color:#2a2a2c!important}
+.product-tabs .tab:hover{background:#1f1f21!important;color:var(--o)!important}
+.slant-section{background:linear-gradient(160deg,var(--g),var(--gd))!important;color:#fff}
+.slant-section h2,.slant-section h3,.slant-section h4{color:#fff!important}
+.slant-section p,.slant-section li{color:#e4dfda!important}
+.slant-section .slant-img img{box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tech-card{border-top-color:var(--o)!important}
