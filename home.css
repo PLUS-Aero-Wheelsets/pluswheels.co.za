@@ -36,7 +36,9 @@ nav a:hover{color:var(--o)}
 .close-btn{color:var(--ink);padding:4px 10px}
 
 /* hero */
-.hero{position:relative;height:min(82vh,760px);min-height:520px;background:#1b1c1e url(index-hero-poster.jpg) center/cover;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero{position:relative;height:min(82vh,760px);min-height:520px;background:#cfdee6 linear-gradient(#cfd4da 0%,#cfdee6 25%,#cfdfe9 50%,#c4d5e0 74%,#b0c0cb 100%);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0}
+@media(min-aspect-ratio:22/10) and (min-width:761px){.hero-img{object-fit:contain;object-position:right center}}
 .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 @media(prefers-reduced-motion:reduce){.hero-vid{display:none}}
 .hero::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%)}
@@ -126,7 +128,8 @@ footer p{font-size:15px;letter-spacing:0;color:var(--ink2)}
 @media(max-width:1060px){nav{display:none}.hamburger{display:flex}
 .pstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.pstrip div:nth-child(3){border:0}.pstrip div:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:760px){.cats,.specs,.roster,.three,.duo,.feat,.b983{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr 1fr}
- .hero{height:auto;min-height:0;padding:220px 0 70px;clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}.hcard{position:relative;left:auto;bottom:auto;margin:0 16px}
+ .hero{height:auto;min-height:0;padding:calc(100vw * 450 / 770 - 28px) 0 70px;background:#e9ecee;clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}.hero::after{display:none}
+ .hero-img{inset:0 0 auto 0;height:auto;aspect-ratio:770/450;object-position:center;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}.hcard{position:relative;left:auto;bottom:auto;margin:0 16px}
  .pstrip{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}.pstrip div{border-right:0;border-top:1px solid var(--line)}
  .dark{clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)}}
 @media(max-width:600px){.shop{grid-template-columns:minmax(0,1fr)}}
