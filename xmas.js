@@ -14,6 +14,8 @@
     '@media(max-width:600px){#xmas-bar{min-height:50px;padding:6px 12px}#xmas-bar p{font-size:13px}}';
   document.head.appendChild(css);
   document.body.insertBefore(bar, document.body.firstChild);
+  var pt = parseFloat(getComputedStyle(document.body).paddingTop) || 0;
+  if (pt) { bar.style.marginTop = -pt + 'px'; bar.style.marginBottom = pt + 'px'; }
   var hd = document.querySelector('header');
   if (hd && getComputedStyle(hd).position === 'fixed') {
     var place = function(){ hd.style.top = Math.max(0, bar.offsetHeight - window.scrollY) + 'px'; };
