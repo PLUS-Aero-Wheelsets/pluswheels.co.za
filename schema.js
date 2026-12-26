@@ -64,12 +64,13 @@
     priceRange:'R R R R',
     address:{
       '@type':'PostalAddress',
-      streetAddress:'983 Meadowbrook Business Estate, off Jacaranda Avenue',
-      addressLocality:'Olivedale, Johannesburg',
+      streetAddress:'Unit 3, Mogale Gardens',
+      addressLocality:'Muldersdrift',
       addressRegion:'Gauteng',
-      postalCode:'2158',
+      postalCode:'1747',
       addressCountry:'ZA'
     },
+    geo:{'@type':'GeoCoordinates',latitude:-26.04737,longitude:27.84110},
     contactPoint:[{
       '@type':'ContactPoint',
       telephone:'+27-83-882-1308',

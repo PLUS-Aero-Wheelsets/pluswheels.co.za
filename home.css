@@ -126,7 +126,7 @@ footer p{font-size:15px;letter-spacing:0;color:var(--ink2)}
 .ft .o{color:var(--o);font-weight:600}
 .legal{border-top:1px solid #d6d3cc;padding:18px 0 32px;font-size:13px;color:var(--ink2)}
 
-@media(max-width:1060px){nav{display:none}.hamburger{display:flex}
+@media(max-width:1140px){nav{display:none}.hamburger{display:flex}
 .pstrip{grid-template-columns:repeat(3,minmax(0,1fr))}.pstrip div:nth-child(3){border:0}.pstrip div:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:760px){.cats,.specs,.roster,.three,.duo,.feat,.b983{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr 1fr}
  .hero{height:auto;min-height:0;padding:calc(100vw * 450 / 770 - 28px) 0 70px;background:#e9ecee;clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}.hero::after{display:none}
